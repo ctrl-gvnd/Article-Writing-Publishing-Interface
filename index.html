@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Writing & Publishing Interface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0A66C2;
+            --primary-hover: #004182;
+            --text-primary: #191919;
+            --text-secondary: #666666;
+            --border-color: #E0E0E0;
+            --background: #FFFFFF;
+            --background-secondary: #F7F9FA;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--background-secondary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--background);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Editor Screen Styles */
+        .editor-screen {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 70px);
+            padding: 40px 0;
+        }
+
+        .editor-container {
+            background-color: var(--background);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .cover-image-upload {
+            margin-bottom: 30px;
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-image-upload:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(10, 102, 194, 0.05);
+        }
+
+        .cover-image-preview {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .cover-image-upload i {
+            font-size: 48px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .cover-image-upload p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .title-input {
+            width: 100%;
+            font-size: 36px;
+            font-weight: 700;
+            border: none;
+            outline: none;
+            margin-bottom: 20px;
+            padding: 10px 0;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .title-input:focus {
+            border-bottom-color: var(--border-color);
+        }
+
+        .title-input::placeholder {
+            color: #CCCCCC;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .editor-toolbar button {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .editor-toolbar button:hover {
+            background-color: var(--background-secondary);
+            color: var(--primary-color);
+        }
+
+        .editor-toolbar button.active {
+            color: var(--primary-color);
+            background-color: rgba(10, 102, 194, 0.1);
+        }
+
+        .article-body {
+            width: 100%;
+            min-height: 400px;
+            font-size: 18px;
+            line-height: 1.7;
+            border: none;
+            outline: none;
+            resize: vertical;
+        }
+
+        .article-body::placeholder {
+            color: #CCCCCC;
+        }
+
+        .editor-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--background-secondary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Preview Screen Styles */
+        .preview-screen {
+            display: none;
+            flex-direction: column;
+            min-height: calc(100vh - 70px);
+            padding: 40px 0;
+        }
+
+        .preview-container {
+            background-color: var(--background);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            width: 100%;
+        }
+
+        .preview-cover-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .preview-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .preview-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .preview-author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .preview-author-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .preview-author-info p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .preview-content {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .preview-content p {
+            margin-bottom: 20px;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .preview-action {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .preview-action:hover {
+            color: var(--primary-color);
+        }
+
+        .preview-action i {
+            font-size: 20px;
+        }
+
+        .preview-action span {
+            font-size: 16px;
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--text-primary);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            display: none;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast i {
+            font-size: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .editor-container, .preview-container {
+                padding: 20px;
+            }
+
+            .title-input {
+                font-size: 28px;
+            }
+
+            .preview-title {
+                font-size: 32px;
+            }
+
+            .editor-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">ArticleHub</div>
+                <div class="user-profile">
+                    <span>Welcome back, Sarah</span>
+                    <img src="https://picsum.photos/seed/profile123/100/100.jpg" alt="User Profile" class="user-avatar">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Editor Screen -->
+    <main class="editor-screen" id="editorScreen">
+        <div class="container">
+            <div class="editor-container">
+                <!-- Cover Image Upload -->
+                <div class="cover-image-upload" id="coverImageUpload">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Click to upload a cover image</p>
+                    <input type="file" id="coverImageInput" accept="image/*" style="display: none;">
+                    <img src="" alt="Cover Image" class="cover-image-preview" id="coverImagePreview">
+                </div>
+
+                <!-- Title Input -->
+                <input type="text" class="title-input" id="articleTitle" placeholder="Article Title">
+
+                <!-- Editor Toolbar -->
+                <div class="editor-toolbar">
+                    <button id="boldBtn"><i class="fas fa-bold"></i></button>
+                    <button id="italicBtn"><i class="fas fa-italic"></i></button>
+                    <button id="listBtn"><i class="fas fa-list-ul"></i></button>
+                    <button id="linkBtn"><i class="fas fa-link"></i></button>
+                </div>
+
+                <!-- Article Body -->
+                <textarea class="article-body" id="articleBody" placeholder="Write your article here..."></textarea>
+
+                <!-- Editor Actions -->
+                <div class="editor-actions">
+                    <button class="btn btn-secondary" id="saveDraftBtn">Save as Draft</button>
+                    <div>
+                        <button class="btn btn-secondary" id="previewBtn">Preview</button>
+                        <button class="btn btn-primary" id="publishBtn">Publish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Preview Screen -->
+    <section class="preview-screen" id="previewScreen">
+        <div class="container">
+            <div class="preview-container">
+                <!-- Cover Image -->
+                <img src="" alt="Article Cover" class="preview-cover-image" id="previewCoverImage" style="display: none;">
+
+                <!-- Title -->
+                <h1 class="preview-title" id="previewTitle">Article Title</h1>
+
+                <!-- Author Info -->
+                <div class="preview-author">
+                    <img src="https://picsum.photos/seed/profile123/100/100.jpg" alt="Author" class="preview-author-avatar">
+                    <div class="preview-author-info">
+                        <h3>Sarah Johnson</h3>
+                        <p>Published on <span id="publishDate">June 15, 2023</span></p>
+                    </div>
+                </div>
+
+                <!-- Article Content -->
+                <div class="preview-content" id="previewContent">
+                    <p>Article content will appear here...</p>
+                </div>
+
+                <!-- Social Actions -->
+                <div class="preview-actions">
+                    <div class="preview-action">
+                        <i class="far fa-heart"></i>
+                        <span>Like</span>
+                    </div>
+                    <div class="preview-action">
+                        <i class="far fa-comment"></i>
+                        <span>Comment</span>
+                    </div>
+                    <div class="preview-action">
+                        <i class="far fa-share-square"></i>
+                        <span>Share</span>
+                    </div>
+                </div>
+
+                <!-- Back to Editor Button -->
+                <div class="editor-actions">
+                    <button class="btn btn-secondary" id="backToEditorBtn">Back to Editor</button>
+                    <button class="btn btn-primary" id="publishFromPreviewBtn">Publish Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Article published successfully!</span>
+    </div>
+
+    <script>
+        // DOM Elements
+        const editorScreen = document.getElementById('editorScreen');
+        const previewScreen = document.getElementById('previewScreen');
+        const coverImageUpload = document.getElementById('coverImageUpload');
+        const coverImageInput = document.getElementById('coverImageInput');
+        const coverImagePreview = document.getElementById('coverImagePreview');
+        const articleTitle = document.getElementById('articleTitle');
+        const articleBody = document.getElementById('articleBody');
+        const previewBtn = document.getElementById('previewBtn');
+        const publishBtn = document.getElementById('publishBtn');
+        const saveDraftBtn = document.getElementById('saveDraftBtn');
+        const backToEditorBtn = document.getElementById('backToEditorBtn');
+        const publishFromPreviewBtn = document.getElementById('publishFromPreviewBtn');
+        const previewTitle = document.getElementById('previewTitle');
+        const previewContent = document.getElementById('previewContent');
+        const previewCoverImage = document.getElementById('previewCoverImage');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const publishDate = document.getElementById('publishDate');
+
+        // Set current date for publish date
+        const today = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        publishDate.textContent = today.toLocaleDateString('en-US', options);
+
+        // Cover Image Upload
+        coverImageUpload.addEventListener('click', () => {
+            coverImageInput.click();
+        });
+
+        coverImageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    coverImagePreview.src = e.target.result;
+                    coverImagePreview.style.display = 'block';
+                    coverImageUpload.querySelector('i').style.display = 'none';
+                    coverImageUpload.querySelector('p').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Editor Toolbar Buttons
+        const boldBtn = document.getElementById('boldBtn');
+        const italicBtn = document.getElementById('italicBtn');
+        const listBtn = document.getElementById('listBtn');
+        const linkBtn = document.getElementById('linkBtn');
+
+        boldBtn.addEventListener('click', () => {
+            boldBtn.classList.toggle('active');
+            // In a real implementation, this would apply bold formatting to selected text
+        });
+
+        italicBtn.addEventListener('click', () => {
+            italicBtn.classList.toggle('active');
+            // In a real implementation, this would apply italic formatting to selected text
+        });
+
+        listBtn.addEventListener('click', () => {
+            listBtn.classList.toggle('active');
+            // In a real implementation, this would create a bulleted list
+        });
+
+        linkBtn.addEventListener('click', () => {
+            linkBtn.classList.toggle('active');
+            // In a real implementation, this would add a link
+        });
+
+        // Preview Button
+        previewBtn.addEventListener('click', () => {
+            // Update preview with editor content
+            previewTitle.textContent = articleTitle.value || 'Untitled Article';
+            
+            // Process article content
+            let content = articleBody.value;
+            if (!content) {
+                content = '<p>No content to preview.</p>';
+            } else {
+                // Convert line breaks to paragraphs
+                content = content.split('\n\n').map(paragraph => {
+                    return `<p>${paragraph.replace(/\n/g, '<br>')}</p>`;
+                }).join('');
+            }
+            
+            previewContent.innerHTML = content;
+            
+            // Update cover image if exists
+            if (coverImagePreview.src && coverImagePreview.style.display !== 'none') {
+                previewCoverImage.src = coverImagePreview.src;
+                previewCoverImage.style.display = 'block';
+            } else {
+                previewCoverImage.style.display = 'none';
+            }
+            
+            // Switch to preview screen
+            editorScreen.style.display = 'none';
+            previewScreen.style.display = 'flex';
+        });
+
+        // Back to Editor Button
+        backToEditorBtn.addEventListener('click', () => {
+            previewScreen.style.display = 'none';
+            editorScreen.style.display = 'flex';
+        });
+
+        // Show Toast Notification
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.style.display = 'flex';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Publish Button
+        publishBtn.addEventListener('click', () => {
+            if (!articleTitle.value.trim()) {
+                showToast('Please add a title before publishing.');
+                return;
+            }
+            
+            if (!articleBody.value.trim()) {
+                showToast('Please add content before publishing.');
+                return;
+            }
+            
+            // In a real implementation, this would save the article to a database
+            showToast('Article published successfully!');
+            
+            // Reset form after successful publish
+            setTimeout(() => {
+                articleTitle.value = '';
+                articleBody.value = '';
+                coverImagePreview.src = '';
+                coverImagePreview.style.display = 'none';
+                coverImageUpload.querySelector('i').style.display = 'block';
+                coverImageUpload.querySelector('p').style.display = 'block';
+            }, 1500);
+        });
+
+        // Publish from Preview Button
+        publishFromPreviewBtn.addEventListener('click', () => {
+            showToast('Article published successfully!');
+            
+            // Reset form after successful publish
+            setTimeout(() => {
+                articleTitle.value = '';
+                articleBody.value = '';
+                coverImagePreview.src = '';
+                coverImagePreview.style.display = 'none';
+                coverImageUpload.querySelector('i').style.display = 'block';
+                coverImageUpload.querySelector('p').style.display = 'block';
+                previewScreen.style.display = 'none';
+                editorScreen.style.display = 'flex';
+            }, 1500);
+        });
+
+        // Save Draft Button
+        saveDraftBtn.addEventListener('click', () => {
+            showToast('Draft saved successfully!');
+        });
+    </script>
+</body>
+</html>
